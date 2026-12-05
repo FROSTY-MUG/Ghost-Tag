@@ -118,4 +118,46 @@ describe('Ghost-Tag Web Client Syntax & Build Integrity', () => {
     expect(headersContent).toContain('Referrer-Policy:');
     expect(headersContent).toContain('Content-Security-Policy:');
   });
+
+  test('Cloudflare Turnstile widget and fail-closed client contract are wired in web/', async () => {
+    const html = fs.readFileSync(path.join(webDir, 'index.html'), 'utf-8');
+    expect(html).toContain('https://challenges.cloudflare.com/turnstile/v0/api.js');
+    expect(html).toContain('id="turnstileWidgetContainer"');
+    expect(html).toContain('id="turnstileTokenInput"');
+    expect(html).toContain('id="turnstileSiteKeyInput"');
+
+    const envExample = fs.readFileSync(path.join(webDir, '.env.example'), 'utf-8');
+    expect(envExample).toContain('VITE_TURNSTILE_SITE_KEY=');
+    expect(envExample).not.toContain('CLOUDFLARE_TURNSTILE_SECRET_KEY');
+
+    const GhostSupabase = require('../../web/supabase.js');
+    expect(typeof GhostSupabase.verifyCaptchaToken).toBe('function');
+
+    // Offline mode: verifyCaptchaToken passes without network
+    const offlineCheck = await GhostSupabase.verifyCaptchaToken('', 'recover_vault');
+    expect(offlineCheck.valid).toBe(true);
+    expect(offlineCheck.source).toBe('offline-local');
+
+    // Cloud mode: fail closed when Turnstile token is missing
+    (globalThis as any).window = {
+      __ENV__: {
+        VITE_GHOST_CLOUD_SYNC_ENABLED: 'true',
+        VITE_SUPABASE_URL: 'https://example.supabase.co',
+        VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test_key_12345',
+        VITE_TURNSTILE_SITE_KEY: '0x4AAAAAAATestSiteKey'
+      }
+    };
+    try {
+      await expect(GhostSupabase.verifyCaptchaToken('', 'recover_vault')).rejects.toThrow('TURNSTILE_VERIFICATION_FAILED');
+      await expect(
+        GhostSupabase.recoverVaultWithVerifier(
+          '550e8400-e29b-41d4-a716-446655440000',
+          'a'.repeat(64),
+          ''
+        )
+      ).rejects.toThrow('TURNSTILE_REQUIRED');
+    } finally {
+      delete (globalThis as any).window;
+    }
+  });
 });

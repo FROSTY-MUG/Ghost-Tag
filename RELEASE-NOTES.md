@@ -35,7 +35,7 @@
 - `node desktop/test/bridge.test.js`: passing
 - `node tests/scan-unused.cjs`: `0` unused top-level declarations
 - `npm --prefix web run build`: built cleanly (`vite 6.4.6`)
-- `npm --prefix web audit --audit-level=moderate`, `npm audit --omit=dev`, and `npm audit --audit-level=high`: `0` vulnerabilities (`25` dev-only moderate `glob` advisories remain in `jest`/`eslint` under `--audit-level=moderate`)
+- `npm audit --audit-level=moderate`, `npm audit --omit=dev`, and `npm --prefix web audit --audit-level=moderate`: `0` vulnerabilities
 
 ---
 

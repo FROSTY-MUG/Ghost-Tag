@@ -14,7 +14,7 @@
 | **Measured Jest Coverage** | ✅ Measured | `--coverage`: `56.06% Statements` \| `46.44% Branches` \| `54.67% Functions` \| `57.16% Lines` |
 | **Desktop Ghost Bridge (`desktop/`)** | ✅ Unit/WS Passing | `node desktop/test/bridge.test.js` passes; per-connection CSPRNG `sessionToken`, `timingSafeEqual`, origin allowlist, `Map` guard enforced |
 | **Static Unused-Code & Audits** | ✅ Passing | `node tests/scan-unused.cjs`, `python scripts/security_audit_agent.py`, `python scripts/quality_audit_agent.py` pass |
-| **Web Companion (`web/`)** | ✅ Build & Audit Clean | `npm --prefix web run build` (`vite 6.4.6`), `npm --prefix web audit --audit-level=moderate` (`0` vulnerabilities); root `npm audit` (`0` vulnerabilities) |
+| **Web Companion (`web/`)** | ✅ Build & Audit Clean | `npm --prefix web run build` (`vite 6.4.6`), `npm --prefix web audit --audit-level=moderate` (`0` vulnerabilities); root `npm audit --omit=dev` (`0` vulnerabilities); root `npm audit --audit-level=moderate` (`25` dev-only moderate `glob` advisories in `jest`/`eslint`) |
 | **CodeQL Security Scanning** | ✅ 0 Open PR/Main Alerts | High alerts `#75`, `#76`, and follow-up `#78` on `desktop/src/server.js` fixed cleanly in PR `#34`; `.github/workflows/codeql.yml` covers `desktop/**` |
 | **Android Build & Emulator Launch** | ⚠️ Emulator Only | `./gradlew.bat test --no-daemon` (`JAVA_HOME` JDK 17+/Studio JBR) builds (`BUILD SUCCESSFUL`; `:app:testDebugUnitTest NO-SOURCE`); emulator `Medium_Phone_API_37.0` launches cleanly; **physical NFC pending** |
 | **Physical NFC Hardware Testing** | ⏳ Pending Gate | Physical Android handset NFC, ACS ACR122U USB PC/SC reader, and ESP32+PN532 module hardware validation remain pending |

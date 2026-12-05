@@ -207,7 +207,7 @@ All envelopes begin with 4-byte ASCII magic `"GTAG"` (`0x47, 0x54, 0x41, 0x47`) 
 - **Default Jest Suite (`npm test -- --ci --maxWorkers=2`)**: **26 test suites / 347 tests passing**.
   - **Measured Coverage (`--coverage`)**: `56.06% Statements` | `46.44% Branches` | `54.67% Functions` | `57.16% Lines`.
 - **PN532 Serial Suite (`npx jest desktop/test/pn532_serial.test.js`)**: **1 suite / 22 tests passing** (combined **369 tests across 27 suites**).
-- **Web Build & Security Audits**: `npm --prefix web run build` passes; `npm audit --audit-level=moderate` and `npm --prefix web audit --audit-level=moderate` report **0 vulnerabilities**.
+- **Web Build & Security Audits**: `npm --prefix web run build` and `npm --prefix web audit --audit-level=moderate` report **0 vulnerabilities**; root `npm audit --omit=dev` and `npm audit --audit-level=high` report **0 vulnerabilities** (`cross-spawn`, `fast-xml-parser`, `terser`, and `minimatch` patched; `25` dev-only moderate `glob` advisories remain in `jest`/`eslint` pending major toolchain upgrade).
 - **Audit Agents**: `python scripts/security_audit_agent.py` & `python scripts/quality_audit_agent.py` pass cleanly.
 
 ---

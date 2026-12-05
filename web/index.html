@@ -23,6 +23,7 @@
   <link rel="alternate icon" href="favicon.ico">
   <link rel="apple-touch-icon" sizes="512x512" href="assets/logo.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body>
 
@@ -220,6 +221,8 @@
 
       <div class="form-group">
         <textarea id="importRecoveryPhraseInput" class="input-text input-textarea" placeholder="Enter all 12 words separated by spaces..."></textarea>
+        <div id="turnstileWidgetContainer" class="turnstile-widget-box" style="margin: 12px 0; display: none;"></div>
+        <input type="hidden" id="turnstileTokenInput" value="">
         <div id="importRecoveryError" class="alert-box alert-error" style="display: none; margin-top: 10px;"></div>
       </div>
 
@@ -569,7 +572,9 @@
           <label class="form-label" style="font-size: 12px; color: #aaa;">Supabase Project URL:</label>
           <input type="text" id="supabaseUrlInput" class="input-text" placeholder="https://your-project-ref.supabase.co" style="margin-bottom: 8px;">
           <label class="form-label" style="font-size: 12px; color: #aaa;">Supabase Publishable Key (or Anon Key):</label>
-          <input type="password" id="supabaseKeyInput" class="input-text" placeholder="sb_publishable_... or anon key" style="margin-bottom: 12px;">
+          <input type="password" id="supabaseKeyInput" class="input-text" placeholder="sb_publishable_... or anon key" style="margin-bottom: 8px;">
+          <label class="form-label" style="font-size: 12px; color: #aaa;">Cloudflare Turnstile Public Site Key (optional):</label>
+          <input type="text" id="turnstileSiteKeyInput" class="input-text" placeholder="0x4AAAAAAA... (public site key only)" style="margin-bottom: 12px;">
           <div class="btn-group" style="margin-bottom: 0;">
             <button class="btn btn-primary btn-sm" id="btnSaveCloudConfig" style="width: auto;">Save Credentials</button>
             <button class="btn btn-ghost btn-sm" id="btnCancelCloudConfig" style="width: auto;">Cancel</button>

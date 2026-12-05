@@ -29,7 +29,7 @@ Opt-in, zero-knowledge Supabase PostgreSQL schema, hardened Row-Level Security (
   - `SERVER_ENUMERATION_SECRET` (deterministic anti-enumeration challenge salt synthesis)
   - `DELETION_WORKER_CRON_SECRET` (`X-Ghost-Cron-Secret` constant-time cron guard)
   - `SUPABASE_SERVICE_ROLE_KEY` (service-role database access inside Edge Functions only)
-- **Required Non-Secret Env Config**: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `GHOST_ENV=production`, `ALLOW_LOCALHOST_CORS=false`, `APPROVED_CORS_ORIGINS=https://frosty-mug.github.io`.
+- **Required Non-Secret Env Config**: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `GHOST_ENV=production`, `ALLOW_LOCALHOST_CORS=false`, `APPROVED_CORS_ORIGINS=https://frosty-mug.github.io`, and public web client `VITE_TURNSTILE_SITE_KEY` (never `CLOUDFLARE_TURNSTILE_SECRET_KEY`).
 - **Target Hosting & Free-Tier Policy**:
   - **Target Project / Region**: `Ghost-Tag Production` in `ap-south-1` (Mumbai, India; `ap-southeast-1` Singapore fallback).
   - **Email Verification**: Disabled on the Supabase Free Tier (built-in Auth email is capped at `2` emails/hour without custom SMTP); Ghost-Tag uses the anonymous/phrase-based account flow.

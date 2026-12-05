@@ -1047,6 +1047,30 @@
       const isAccountView = ['view-welcome', 'view-create-passphrase', 'view-recovery-phrase', 'view-confirm-phrase', 'view-restore-account', 'view-landing', 'view-confirm-restore-ownership', 'view-migrate-recovery'].includes(viewId);
       header.style.display = (!isAccountView && state.account) ? 'flex' : 'none';
     }
+
+    // Render Cloudflare Turnstile widget on restore view when public site key is configured
+    if (viewId === 'view-restore-account') {
+      const tsBox = document.getElementById('turnstileWidgetContainer');
+      const tsToken = document.getElementById('turnstileTokenInput');
+      if (tsToken) tsToken.value = '';
+      const cfg = window.GhostSupabase?.getConfig?.();
+      if (tsBox && cfg?.isConfigured && !cfg?.disabled && cfg?.turnstileSiteKey) {
+        tsBox.style.display = 'block';
+        tsBox.innerHTML = '';
+        if (window.turnstile && typeof window.turnstile.render === 'function') {
+          window.turnstile.render(tsBox, {
+            sitekey: cfg.turnstileSiteKey,
+            action: 'recover_vault',
+            theme: 'dark',
+            callback: (token) => { if (tsToken) tsToken.value = token || ''; },
+            'expired-callback': () => { if (tsToken) tsToken.value = ''; },
+            'error-callback': () => { if (tsToken) tsToken.value = ''; }
+          });
+        }
+      } else if (tsBox) {
+        tsBox.style.display = 'none';
+      }
+    }
   }
 
   function showModal(modalId) {
@@ -1302,6 +1326,17 @@
       if (errEl) errEl.style.display = 'none';
 
       // Transition to explicit ownership transfer confirmation view
+      const supaCfg = window.GhostSupabase?.getConfig?.();
+      if (supaCfg?.isConfigured && !supaCfg?.disabled && supaCfg?.turnstileSiteKey) {
+        const tokenInput = document.getElementById('turnstileTokenInput');
+        if (!tokenInput || !tokenInput.value || tokenInput.value.trim().length < 10) {
+          if (errEl) {
+            errEl.textContent = 'Complete the Cloudflare Turnstile verification before restoring.';
+            errEl.style.display = 'block';
+          }
+          return;
+        }
+      }
       state.pendingRestoreWords = words;
       showView('view-confirm-restore-ownership');
     };
@@ -1746,7 +1781,8 @@
     document.getElementById('btnSaveCloudConfig')?.addEventListener('click', () => {
       const url = document.getElementById('supabaseUrlInput')?.value;
       const key = document.getElementById('supabaseKeyInput')?.value;
-      window.GhostSupabase.saveConfig(url, key);
+      const siteKey = document.getElementById('turnstileSiteKeyInput')?.value;
+      window.GhostSupabase.saveConfig(url, key, siteKey);
       const formEl = document.getElementById('cloudSyncForm');
       if (formEl) formEl.style.display = 'none';
       updateAccountDisplay();

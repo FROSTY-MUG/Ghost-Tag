@@ -82,5 +82,40 @@ describe('Ghost-Tag Web Client Syntax & Build Integrity', () => {
     for (const h of ["'app'", "'bulk'", "'write'", "'scan'", "'recovery'", "'settings'"]) {
       expect(appJsContent).toContain(h);
     }
+
+    const expectedDistFiles = [
+      'app.js',
+      'supabase.js',
+      'wordlist.js',
+      'crypto-simulator.js',
+      'styles.css',
+      'vendor/argon2.umd.min.js',
+      'app/index.html',
+      'app/bulk.html',
+      'app/decrypt.html',
+      'app/recovery.html',
+      'app/scan.html',
+      'app/settings.html',
+      'app/write.html',
+      'technical.html',
+      'technical/index.html',
+      'assets/social-preview.png',
+      'assets/logo.svg',
+      'assets/ghost-hero.jpg',
+      'favicon.ico',
+      'favicon.svg',
+      'manifest.webmanifest',
+      '_headers',
+      '_redirects',
+    ];
+    for (const rel of expectedDistFiles) {
+      expect(fs.existsSync(path.join(webDir, 'dist', rel))).toBe(true);
+    }
+
+    const headersContent = fs.readFileSync(path.join(webDir, 'dist/_headers'), 'utf-8');
+    expect(headersContent).toContain('X-Frame-Options: DENY');
+    expect(headersContent).toContain('X-Content-Type-Options: nosniff');
+    expect(headersContent).toContain('Referrer-Policy:');
+    expect(headersContent).toContain('Content-Security-Policy:');
   });
 });

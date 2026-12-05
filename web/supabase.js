@@ -753,8 +753,16 @@
     const config = getConfig();
 
     if (config.isConfigured && !config.disabled) {
-      if (typeof turnstileToken !== 'string' || turnstileToken.trim().length < 10) {
+      const requiresTurnstile = Boolean(config.turnstileSiteKey) || turnstileToken !== undefined;
+      if (requiresTurnstile && (typeof turnstileToken !== 'string' || turnstileToken.trim().length < 10)) {
         throw new Error('TURNSTILE_REQUIRED');
+      }
+      const bodyPayload = {
+        account_id: accountId,
+        recovery_verifier: cleanVerifier
+      };
+      if (typeof turnstileToken === 'string' && turnstileToken.trim().length >= 10) {
+        bodyPayload.turnstile_token = turnstileToken.trim();
       }
       try {
         const resp = await fetch(`${config.url}/functions/v1/recover-vault`, {
@@ -764,11 +772,7 @@
             'Authorization': `Bearer ${config.anonKey}`,
             'Content-Type': 'application/json'
           },
-          body: JSON.stringify({
-            account_id: accountId,
-            recovery_verifier: cleanVerifier,
-            turnstile_token: turnstileToken.trim()
-          })
+          body: JSON.stringify(bodyPayload)
         });
 
         if (!resp.ok) {

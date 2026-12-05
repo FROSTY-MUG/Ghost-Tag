@@ -35,7 +35,7 @@
 - `node desktop/test/bridge.test.js`: passing
 - `node tests/scan-unused.cjs`: `0` unused top-level declarations
 - `npm --prefix web run build`: built cleanly (`vite 6.4.6`)
-- `npm audit --audit-level=moderate` & `npm --prefix web audit --audit-level=moderate`: `0` vulnerabilities
+- `npm audit --audit-level=moderate`, `npm audit --omit=dev`, and `npm --prefix web audit --audit-level=moderate`: `0` vulnerabilities
 
 ---
 

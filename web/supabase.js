@@ -47,6 +47,7 @@
     url: 'https://placeholder.supabase.co',
     anonKey: 'placeholder-anon-key',
     publishableKey: 'placeholder-anon-key',
+    turnstileSiteKey: '',
     isConfigured: false,
     mode: 'offline',
     lastSyncTime: null
@@ -128,6 +129,7 @@
         url: env.VITE_SUPABASE_URL,
         publishableKey: env.VITE_SUPABASE_PUBLISHABLE_KEY,
         anonKey: env.VITE_SUPABASE_PUBLISHABLE_KEY,
+        turnstileSiteKey: env.VITE_TURNSTILE_SITE_KEY || '',
         isConfigured: true,
         mode: 'supabase',
         lastSyncTime: null
@@ -158,14 +160,16 @@
     throw new Error('Cryptographically secure random number generator (CSPRNG) is not available.');
   }
 
-  function saveConfig(url, publishableKey) {
+  function saveConfig(url, publishableKey, turnstileSiteKey) {
     const cleanUrl = sanitizeUrl(url || '');
     const cleanKey = (publishableKey || '').trim().slice(0, 1024);
+    const cleanSiteKey = (turnstileSiteKey || '').trim().slice(0, 256);
     const isConfigured = Boolean(cleanUrl && cleanKey && !cleanUrl.includes('placeholder'));
     const config = {
       url: cleanUrl,
       publishableKey: cleanKey,
       anonKey: cleanKey,
+      turnstileSiteKey: cleanSiteKey,
       isConfigured: isConfigured,
       disabled: false,
       mode: isConfigured ? 'supabase' : 'offline',
@@ -692,12 +696,49 @@
   }
 
   /**
+   * Verifies a Cloudflare Turnstile token via the Edge Function /functions/v1/verify-captcha.
+   * Fails closed when cloud sync is configured and token is missing or rejected.
+   */
+  async function verifyCaptchaToken(turnstileToken, expectedAction) {
+    const config = getConfig();
+    if (!config.isConfigured || config.disabled) {
+      return { valid: true, source: 'offline-local' };
+    }
+    if (typeof turnstileToken !== 'string' || turnstileToken.trim().length < 10) {
+      throw new Error('TURNSTILE_VERIFICATION_FAILED');
+    }
+
+    const resp = await fetch(`${config.url}/functions/v1/verify-captcha`, {
+      method: 'POST',
+      headers: {
+        'apikey': config.anonKey,
+        'Authorization': `Bearer ${config.anonKey}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        turnstile_token: turnstileToken.trim(),
+        action: expectedAction || 'recover_vault'
+      })
+    });
+
+    if (!resp.ok) {
+      throw new Error('TURNSTILE_VERIFICATION_FAILED');
+    }
+
+    const data = await resp.json();
+    if (!data || data.valid !== true) {
+      throw new Error('TURNSTILE_VERIFICATION_FAILED');
+    }
+    return { valid: true, source: 'supabase-cloud' };
+  }
+
+  /**
    * Executes recovery of encrypted vault metadata using accountId and recovery_verifier.
    * Calls the Edge Function /functions/v1/recover-vault or falls back to local storage.
    * Strictly validates RFC 4122 UUID and 64-character lowercase hex verifier.
-   * Works on brand-new devices without any existing owner session.
+   * Fails closed in cloud mode if Turnstile token is missing.
    */
-  async function recoverVaultWithVerifier(accountId, recoveryVerifierHex) {
+  async function recoverVaultWithVerifier(accountId, recoveryVerifierHex, turnstileToken) {
     // 1. Strict RFC 4122 UUID format validation
     if (!accountId || typeof accountId !== 'string' || !RFC4122_UUID_REGEX.test(accountId)) {
       throw new Error('RECOVERY_FAILED');
@@ -712,6 +753,9 @@
     const config = getConfig();
 
     if (config.isConfigured && !config.disabled) {
+      if (typeof turnstileToken !== 'string' || turnstileToken.trim().length < 10) {
+        throw new Error('TURNSTILE_REQUIRED');
+      }
       try {
         const resp = await fetch(`${config.url}/functions/v1/recover-vault`, {
           method: 'POST',
@@ -722,7 +766,8 @@
           },
           body: JSON.stringify({
             account_id: accountId,
-            recovery_verifier: cleanVerifier
+            recovery_verifier: cleanVerifier,
+            turnstile_token: turnstileToken.trim()
           })
         });
 
@@ -841,6 +886,7 @@
     downloadEncryptedVault,
     migrateRecoveryVerifier,
     upgradeRecoveryVerifier,
+    verifyCaptchaToken,
     recoverVaultWithVerifier,
     deleteEncryptedVault,
     deleteRemoteVault: deleteEncryptedVault,

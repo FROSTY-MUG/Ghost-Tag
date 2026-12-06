@@ -14,6 +14,7 @@ Usage:
 
 import os
 import shutil
+import stat
 import subprocess
 import hashlib
 import json
@@ -47,6 +48,41 @@ def _sha256(path):
     return digest.hexdigest()
 
 
+def _add_to_zip(z, full_p, arcname):
+    """Add a file, or a symlink as a symlink entry.
+
+    os.walk does not descend into symlinked directories and z.write would
+    dereference symlinks, which duplicates framework payloads (a .framework
+    has ``Versions/Current`` symlinks) and can blow the .ipa size up or
+    produce an app bundle that fails codesign validation.
+    """
+    if os.path.islink(full_p):
+        info = zipfile.ZipInfo(arcname)
+        info.create_system = 3  # Unix, so the mode below is honoured
+        info.external_attr = (stat.S_IFLNK | 0o777) << 16
+        z.writestr(info, os.readlink(full_p))
+    else:
+        z.write(full_p, arcname)
+
+
+def package_app_bundle(app_path, ipa_path):
+    """Zip an .app bundle into an .ipa (Payload/<Name>.app), preserving symlinks."""
+    if os.path.exists(ipa_path):
+        os.remove(ipa_path)
+    app_parent = os.path.dirname(app_path)
+    with zipfile.ZipFile(ipa_path, 'w', compression=zipfile.ZIP_DEFLATED) as z:
+        for root, dirs, files in os.walk(app_path):
+            for d in sorted(dirs):
+                full_d = os.path.join(root, d)
+                if os.path.islink(full_d):
+                    rel_d = os.path.relpath(full_d, app_parent)
+                    _add_to_zip(z, full_d, os.path.join('Payload', rel_d))
+            for f in sorted(files):
+                full_p = os.path.join(root, f)
+                rel_p = os.path.relpath(full_p, app_parent)
+                _add_to_zip(z, full_p, os.path.join('Payload', rel_p))
+
+
 def build_ipa():
     xcodebuild = _xcodebuild()
 
@@ -74,16 +110,7 @@ def build_ipa():
     print('    -> app bundle found.')
 
     print(f'[3/3] Packaging .ipa: {IPA_OUTPUT_PATH}...')
-    if os.path.exists(IPA_OUTPUT_PATH):
-        os.remove(IPA_OUTPUT_PATH)
-    app_parent = os.path.dirname(APP_PATH)
-    with zipfile.ZipFile(IPA_OUTPUT_PATH, 'w', compression=zipfile.ZIP_DEFLATED) as z:
-        # Recursively zip the .app bundle into Payload/ (mirrors the APK script's res/ walk)
-        for root, _dirs, files in os.walk(APP_PATH):
-            for f in sorted(files):
-                full_p = os.path.join(root, f)
-                rel_p = os.path.relpath(full_p, app_parent)
-                z.write(full_p, os.path.join('Payload', rel_p))
+    package_app_bundle(APP_PATH, IPA_OUTPUT_PATH)
 
     size_bytes = os.path.getsize(IPA_OUTPUT_PATH)
     size_mb = size_bytes / (1024 * 1024)

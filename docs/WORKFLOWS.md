@@ -53,7 +53,13 @@ npm --prefix web audit --audit-level=moderate
 
 ## 8. Documentation Update Workflow
 1. Update [`docs/CANONICAL-STATUS.md`](CANONICAL-STATUS.md) first.
-2. Update `PROJECT-STATUS.md`, `README.md`, `RELEASE-NOTES.md`, `CHANGELOG.md`, and any referencing docs in the same PR.
+2. Update `PROJECT-STATUS.md`, `README.md`, `RELEASE-NOTES.md`, `CHANGELOG.md`, and any referencing docs (including `docs/wiki/*.md`) in the same PR.
+3. After PR merge to `main`, regenerate and preview the GitHub Wiki from canonical `docs/wiki/` using:
+   ```bash
+   node scripts/sync_wiki.cjs --target <wiki-checkout-dir> --dry-run
+   node scripts/sync_wiki.cjs --target <wiki-checkout-dir> --push
+   ```
+   (`scripts/sync_wiki.cjs` preserves `_Sidebar.md` and `Ghost‐Tag-Wiki.md` on the live wiki.)
 
 ## 9. Hotfix & Rollback Workflow
 - **Hotfix**: Branch `fix/<issue>` from `main`, apply minimal fix + regression test, pass all 4 CI checks, merge via PR.

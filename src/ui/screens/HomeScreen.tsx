@@ -95,9 +95,9 @@ export const HomeScreen: React.FC = () => {
           <Text style={styles.chevron}>→</Text>
         </TouchableOpacity>
 
-        <View style={[styles.btnRow, { marginTop: 10 }]}>
+        <View style={[styles.btnRow, styles.btnRowTopGap]}>
           <TouchableOpacity
-            style={[styles.secondaryActionBtn, { flex: 1 }]}
+            style={[styles.secondaryActionBtn, styles.flex1]}
             onPress={() => navigation.navigate('BulkScan', { totalRequiredChunks: 5 })}
             activeOpacity={0.8}
           >
@@ -233,6 +233,9 @@ const styles = StyleSheet.create({
   btnRow: {
     flexDirection: 'row',
     gap: 10,
+  },
+  btnRowTopGap: {
+    marginTop: 10,
   },
   primaryActionBtn: {
     flex: 1,

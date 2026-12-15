@@ -25,7 +25,7 @@
 | **Included Desktop & Web Suites** | `npx jest desktop/test/pn532_serial.test.js`, `node desktop/test/bridge.test.js`, `npx jest src/__tests__/webSyntaxAndBuild.test.ts`, `npx jest src/__tests__/versionConsistency.test.ts` | `22/22` PN532 serial tests, standalone Ghost Bridge pass, `8/8` web syntax/build/Turnstile tests, `1/1` version consistency test (**included inside the 27 Jest suites / 349 tests above; not additive**) |
 | **Measured Jest Coverage** | `npm test -- --ci --maxWorkers=2 --coverage --coverageReporters=text-summary` | **Statements**: `55.81%` (`3479/6233`) · **Branches**: `46.15%` (`1802/3904`) · **Functions**: `54.52%` (`434/796`) · **Lines**: `56.93%` (`3362/5905`) |
 | **TypeScript Strict Check** | `npm run typecheck` (`tsc --noEmit`) | **0 errors** |
-| **ESLint Quality Gate** | `npm run lint` (`eslint .`) | **0 errors**, `2` warnings (`src/ui/screens/HomeScreen.tsx:98,100`) |
+| **ESLint Quality Gate** | `npm run lint` (`eslint .`) | **0 errors**, `0` warnings |
 | **Web Production Build** | `npm --prefix web run build` | **PASS** (`vite v6.4.6`, self-contained `web/dist/` with `_headers` & `_redirects`) |
 | **Dependency Security Audits** | `npm audit --audit-level=moderate`, `npm audit --omit=dev`, `npm --prefix web audit --audit-level=moderate` | **`0` vulnerabilities** across all three checks |
 | **Audit Agents & Unused Scan** | `python scripts/security_audit_agent.py`, `python scripts/quality_audit_agent.py`, `node tests/scan-unused.cjs` | **PASS** (exit `0`) |

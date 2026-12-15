@@ -31,7 +31,7 @@
 See [`docs/CANONICAL-STATUS.md`](docs/CANONICAL-STATUS.md#2-measured-test-coverage-lint--audit-truth) for exact commands and results:
 - **Jest Automated Suite (`npm test -- --ci --maxWorkers=2 --coverage`)**: **27/27 suites passed, 349/349 tests passed** (`0` failed, `0` skipped), including `desktop/test/pn532_serial.test.js` (`22/22`), `desktop/test/bridge.test.js`, `src/__tests__/webSyntaxAndBuild.test.ts` (`8/8`), and `src/__tests__/versionConsistency.test.ts` (`1/1`) — not additive.
 - **Measured Coverage**: `55.81%` Statements · `46.15%` Branches · `54.52%` Functions · `56.93%` Lines.
-- **TypeScript / ESLint**: `0` TypeScript errors; `0` ESLint errors (`2` warnings in `src/ui/screens/HomeScreen.tsx:98,100`).
+- **TypeScript / ESLint**: `0` TypeScript errors; `0` ESLint errors, `0` warnings.
 - **Security Audits**: `0` vulnerabilities across `npm audit --audit-level=moderate`, `npm audit --omit=dev`, and `npm --prefix web audit --audit-level=moderate`; `scripts/security_audit_agent.py` and `scripts/quality_audit_agent.py` pass.
 
 ---

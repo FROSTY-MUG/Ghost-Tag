@@ -1,6 +1,6 @@
 # Ghost-Tag Documentation Portal
 
-This directory contains the engineering specifications, architecture diagrams, security policies, ADRs, and user wiki guides for **Ghost-Tag (`v2.1.0` staging)**.
+This directory contains the engineering specifications, architecture diagrams, security policies, ADRs, and user wiki guides for **Ghost-Tag (`v2.2.0` unreleased staging; see [`CANONICAL-STATUS.md`](./CANONICAL-STATUS.md))**.
 
 > **Moved FAQ**: The project FAQ is now maintained at the repository root in [`../FAQ.md`](../FAQ.md).
 
@@ -25,7 +25,7 @@ This directory contains the engineering specifications, architecture diagrams, s
 | [**security.md**](./security.md) & [**security-hardening.md**](./security-hardening.md) | Security & Defense | Threat model, native C++ `mlock`/`ptrace`, `FLAG_SECURE`, anti-leak log redaction |
 | [**security-audit.md**](./security-audit.md) | Audit Trail | Static analysis, CodeQL alerts `#75`/`#76`/`#78` remediation, RLS & rate limits |
 | [**cors-policy.md**](./cors-policy.md) & [**webhooks.md**](./webhooks.md) | Edge & Bridge Policy | Origin allowlists and webhook HMAC-SHA-256 verification |
-| [**code-structure.md**](./code-structure.md) & [**testing.md**](./testing.md) | Repository & QA | Annotated file tree and verified test/coverage baseline (`347 + 22` tests) |
+| [**code-structure.md**](./code-structure.md) & [**testing.md**](./testing.md) | Repository & QA | Annotated file tree and verified test/coverage baseline (see [`CANONICAL-STATUS.md`](./CANONICAL-STATUS.md)) |
 | [**user-flow.md**](./user-flow.md) | UX State Machines | End-to-end user journeys for single-tag, bulk, wipe, and recovery flows |
 
 ## Historical Baselines & Compatibility Reports

@@ -1,6 +1,6 @@
 {
   "name": "ghost-tag-web",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Minimal, dark, client-side encrypted NFC storage web application for Ghost-Tag",
   "private": true,
   "scripts": {

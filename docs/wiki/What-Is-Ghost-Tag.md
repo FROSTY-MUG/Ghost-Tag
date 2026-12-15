@@ -1,6 +1,6 @@
 # What Is Ghost-Tag
 
-Ghost-Tag (`v2.1.0` unreleased staging; latest published release `v2.0.6`) is an **offline-first, zero-knowledge NFC encryption system** for storing encrypted text and file payloads on **NTAG213**, **NTAG215**, and **NTAG216** NFC tags.
+Ghost-Tag (`v2.2.0` unreleased staging; latest published release `v2.0.6`; see [CANONICAL-STATUS.md](../CANONICAL-STATUS.md)) is an **offline-first, zero-knowledge NFC encryption system** for storing encrypted text and file payloads on **NTAG213**, **NTAG215**, and **NTAG216** NFC tags.
 
 ## What You Can Store
 - Short secrets, notes, and text credentials on a single NTAG213/215/216 tag (`v1` envelope, `54B` overhead).

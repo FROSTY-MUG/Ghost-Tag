@@ -1,6 +1,6 @@
-# Batch Write (`v2.1.0` Distributed Bulk Vault)
+# Batch Write (`v2.2.0` Distributed Bulk Vault)
 
-Ghost-Tag `v2.1.0` splits encrypted files into $K$ data chunks plus optional Cauchy Reed-Solomon parity shards ($M$) over $\mathrm{GF}(2^8)$ (`0x11d`) and writes them across a verified set of `NTAG215` or `NTAG216` tags.
+Ghost-Tag `v2.2.0` splits encrypted files into $K$ data chunks plus optional Cauchy Reed-Solomon parity shards ($M$) over $\mathrm{GF}(2^8)$ (`0x11d`) and writes them across a verified set of `NTAG215` or `NTAG216` tags.
 
 ---
 

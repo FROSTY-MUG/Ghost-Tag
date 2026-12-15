@@ -4,7 +4,17 @@ Thank you for your interest in improving Ghost-Tag. We welcome code contribution
 
 ---
 
-## 1. Governance & Project Communication
+## 1. Governance, Canonical Status & Project Communication
+
+[`docs/CANONICAL-STATUS.md`](docs/CANONICAL-STATUS.md) is the **single source of truth** for Ghost-Tag's version, test counts, coverage, release status, and deployment state:
+1. `docs/CANONICAL-STATUS.md` is the single source of truth.
+2. `PROJECT-STATUS.md` must mirror it and cite it.
+3. `CHANGELOG.md` records history only and must not override canonical status.
+4. `RELEASE-NOTES.md` describes only the current unreleased version and must cite canonical status.
+5. `package.json`, `app.json`, `android/app/build.gradle`, `ios/GhostTag.xcodeproj/project.pbxproj`, and `web/package.json` must match the current development version.
+6. Every other document mentioning a version, test count, or deployment status must cite `docs/CANONICAL-STATUS.md` rather than restate a possibly stale number.
+7. No document may state a bare test count without citing `docs/CANONICAL-STATUS.md` and the verification date.
+8. Any future change to canonical status must update every dependent document in the same pull request.
 
 For questions, architectural discussion, or coordinated vulnerability disclosures:
 - **Lead Maintainer**: Aryan Arora (GitHub: [@FROSTY-MUG](https://github.com/FROSTY-MUG))

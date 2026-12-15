@@ -1,4 +1,4 @@
-# Encrypt Workflow (`v2.1.0`)
+# Encrypt Workflow (`v2.2.0`)
 
 The **Encrypt** workflow packages text, credentials, configs, URLs (encrypted by default — never written as cleartext NDEF URIs), or files with AES-256-GCM and writes canonical `GTAG` NDEF records to physical Type 2 NFC tags.
 

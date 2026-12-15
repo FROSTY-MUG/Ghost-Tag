@@ -1,6 +1,6 @@
-# Batch Read (`v2.1.0` Random-Order Scan & Reconstruction)
+# Batch Read (`v2.2.0` Random-Order Scan & Reconstruction)
 
-Ghost-Tag `v2.1.0` lets you scan distributed vault tags in **any order**.
+Ghost-Tag `v2.2.0` lets you scan distributed vault tags in **any order**.
 
 ```text
 Random Tag Tap ─> Parse GTAG v2 (134B overhead, 74B AAD) ─> Verify 32B SHA-256 CHUNK_HASH

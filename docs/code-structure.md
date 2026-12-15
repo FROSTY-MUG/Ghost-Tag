@@ -293,7 +293,7 @@ Ghost-Tag/
 
 ## 3. Automated Test Suite Inventory
 
-Ghost-Tag currently runs **347 automated tests across 26 Jest suites** via `npm test -- --ci --maxWorkers=2`, plus **22 protocol tests in 1 suite** via `npx jest desktop/test/pn532_serial.test.js` (**369 tests across 27 suites** total; coverage `56.06% Stmts | 46.44% Branch | 54.67% Funcs | 57.16% Lines`). For the current per-suite inventory and repository map (`desktop/`, `supabase/`, `scripts/`, `tests/`, `test-fixtures/`, and root [`FAQ.md`](../FAQ.md)), see [`../tests/README.md`](../tests/README.md) and [`../README.md`](../README.md).
+See [`CANONICAL-STATUS.md`](./CANONICAL-STATUS.md#2-measured-test-coverage-lint--audit-truth) for the current verified Jest suite count, test count, and measured coverage (which includes `desktop/test/pn532_serial.test.js` and `desktop/test/bridge.test.js` inside `npm test`). For the per-suite inventory and repository map (`desktop/`, `supabase/`, `scripts/`, `tests/`, `test-fixtures/`, and root [`FAQ.md`](../FAQ.md)), see [`../tests/README.md`](../tests/README.md) and [`../README.md`](../README.md).
 
 ---
 

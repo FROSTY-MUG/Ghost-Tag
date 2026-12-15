@@ -1,4 +1,4 @@
-# Recovery Phrase Specification (`v2.1.0`)
+# Recovery Phrase Specification (`v2.2.0`)
 
 - **Canonical Standard**: **12-Word BIP-39 English Mnemonic** (`128` bits entropy + `4` bits SHA-256 checksum = `132` bits).
 - **Local Legacy Compatibility**: Offline `RecoveryManager` retains decoding/unwrapping support for 24-word (`256`-bit) phrases, whereas cross-platform and cloud recovery require **12 words**.

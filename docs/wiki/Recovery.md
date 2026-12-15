@@ -1,4 +1,4 @@
-# Vault & Account Recovery (`v2.1.0`)
+# Vault & Account Recovery (`v2.2.0`)
 
 ## 1. Local Offline Recovery
 If you forget your Master Passphrase on your device:

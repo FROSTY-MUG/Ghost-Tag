@@ -1,7 +1,7 @@
 # Ghost-Tag FAQ
 
-**70 evidence-backed questions and answers aligned with the `v2.1.0` codebase (`FROSTY-MUG/Ghost-Tag`).**  
-Every answer reflects current repository files, security hardening, and verified test runs. Unverified hardware or undeployed cloud steps are marked explicitly as pending.
+**70 evidence-backed questions and answers aligned with the `v2.2.0` (`FROSTY-MUG/Ghost-Tag`) codebase.**  
+Every answer reflects current repository files, security hardening, and verified test runs (see [`docs/CANONICAL-STATUS.md`](docs/CANONICAL-STATUS.md)). Unverified hardware or undeployed cloud steps are marked explicitly as pending.
 
 ---
 
@@ -266,7 +266,7 @@ No for physical NFC. Apple iOS Safari does not expose the Web NFC API (`NDEFRead
 **Citations**: `web/README.md`, `docs/wiki/Web-App.md`.
 
 ### Q54. What Android APK download link is currently live on `web/index.html`?
-`web/index.html` points users to the latest published GitHub Release (`v2.0.6` at `https://github.com/FROSTY-MUG/Ghost-Tag/releases/tag/v2.0.6`). A local staging build `web/assets/Ghost-Tag-v2.1.0.apk` (`39.45 MB`, SHA-256 `077ecdb3ec3c052b5c30ec52d884e56461209cf92eb0cc1fe93ddd8214723952`) exists in `web/assets/`, while `v2.1.0` itself is not yet tagged/released on GitHub.  
+`web/index.html` points users to the latest published GitHub Release (`v2.0.6` at `https://github.com/FROSTY-MUG/Ghost-Tag/releases/tag/v2.0.6`). A local staging build `web/assets/Ghost-Tag-v2.1.0.apk` (`39.45 MB`, SHA-256 `077ecdb3ec3c052b5c30ec52d884e56461209cf92eb0cc1fe93ddd8214723952`) exists in `web/assets/`, while neither `v2.1.0` (superseded) nor `v2.2.0` is tagged/released on GitHub yet.  
 **Citations**: `web/index.html`, `web/assets/release-meta.json`, `web/assets/Ghost-Tag-v2.1.0.apk.sha256`.
 
 ---
@@ -274,11 +274,11 @@ No for physical NFC. Apple iOS Safari does not expose the Web NFC API (`NDEFRead
 ## 9. Release Readiness, Build Tooling & Testing
 
 ### Q55. What tests run in the default Jest suite and what were the latest verified counts?
-`npm test -- --ci --maxWorkers=2` runs **26 test suites / 347 tests** (100% pass, including `desktop/test/bridge.test.js`), covering crypto, bulk envelopes, RS erasure coding, mocked NFC operations, vault lifecycle, RLS isolation specs, rate-limit schema checks, Turnstile auth boundaries, challenge/proof recovery, CORS validation, and web syntax/build checks. Overall measured code coverage: `56.06% Statements`, `46.44% Branches`, `54.67% Functions`, `57.16% Lines`.  
-**Citations**: `tests/README.md`, `jest.config.js`.
+`npm test -- --ci --maxWorkers=2 --coverage` runs the full Jest workspace suite (including `desktop/test/bridge.test.js`, `desktop/test/pn532_serial.test.js`, `src/__tests__/webSyntaxAndBuild.test.ts`, and `src/__tests__/versionConsistency.test.ts`), covering crypto, bulk envelopes, RS erasure coding, mocked NFC operations, vault lifecycle, RLS isolation specs, rate-limit schema checks, Turnstile auth boundaries, challenge/proof recovery, CORS validation, and web syntax/build checks. See [`docs/CANONICAL-STATUS.md`](docs/CANONICAL-STATUS.md#2-measured-test-coverage-lint--audit-truth) for the exact current suite count, test count, and measured coverage.  
+**Citations**: `docs/CANONICAL-STATUS.md`, `tests/README.md`, `jest.config.js`.
 
-### Q56. What additional desktop test suite exists beyond the default Jest test pattern?
-`npx jest desktop/test/pn532_serial.test.js` runs **1 suite / 22 tests** covering PN532 serial protocol framing, timeouts, disconnect handling, read-back verification, and refusing synthetic events — bringing combined JS/TS unit test coverage to **369 tests across 27 suites**.  
+### Q56. What additional desktop test suite exists beyond `src/__tests__/`?
+`npx jest desktop/test/pn532_serial.test.js` runs **1 suite / 22 tests** covering PN532 serial protocol framing, timeouts, disconnect handling, read-back verification, and refusing synthetic events. Those 22 tests are **already included** in the default `npm test` run (not additive).  
 **Citations**: `desktop/test/pn532_serial.test.js`, `tests/README.md`.
 
 ### Q57. What JDK is needed to run Android Gradle builds locally on Windows?
@@ -286,20 +286,20 @@ Gradle 9 / AGP requires JDK 17+ (`JAVA_HOME` pointing to Android Studio JBR `Ope
 **Citations**: `android/README.md`, `android/app/build.gradle`.
 
 ### Q58. How did Android emulator launch verification go?
-After fixing `MainActivity.kt` / NDK/branding configuration, the Android v2.1.0 app installed and launched cleanly on Android emulator `Medium_Phone_API_37.0` with Ghost-Tag custom branding (`#000000` / `#FFFFFF` / `#DC2626`) and zero startup crashes (`logcat` clean). Real physical handset NFC antenna testing remains pending.  
+After fixing `MainActivity.kt` / NDK/branding configuration, the Android staging app installed and launched cleanly on Android emulator `Medium_Phone_API_37.0` with Ghost-Tag custom branding (`#000000` / `#FFFFFF` / `#DC2626`) and zero startup crashes (`logcat` clean). Real physical handset NFC antenna testing remains pending (`Issue #36`).  
 **Citations**: `PROJECT-STATUS.md`, `android/app/src/main/java/com/ghosttag/MainActivity.kt`.
 
 ### Q59. Are iOS Xcode versions synchronized with Android?
-Yes. In `ios/GhostTag.xcodeproj/project.pbxproj`, both Debug and Release configurations now specify `MARKETING_VERSION = 2.1.0;` and `CURRENT_PROJECT_VERSION = 7;` (`Info.plist` resolves `CFBundleShortVersionString` and `CFBundleVersion` from those variables), matching `android/app/build.gradle` (`versionName "2.1.0"`, `versionCode 7`).  
+Yes. In `ios/GhostTag.xcodeproj/project.pbxproj`, both Debug and Release configurations specify `MARKETING_VERSION = 2.2.0;` and `CURRENT_PROJECT_VERSION = 8;` (`Info.plist` resolves `CFBundleShortVersionString` and `CFBundleVersion` from those variables), matching `android/app/build.gradle` (`versionName "2.2.0"`, `versionCode 8`), `package.json`, `app.json`, and `web/package.json` (enforced by `scripts/check_version_sync.cjs`).  
 **Citations**: `ios/GhostTag.xcodeproj/project.pbxproj`, `ios/GhostTag/Info.plist`, `android/app/build.gradle`.
 
 ### Q60. Are dead-code and static security/quality scripts wired in CI?
 Yes: `node tests/scan-unused.cjs` scans `web/` and `desktop/` for unused top-level declarations; `.github/workflows/ci.yml`, `agent-quality-gate.yml`, `agent-security-audit.yml`, and `codeql.yml` enforce TypeCheck, Lint, Jest, unused checks, secret audits, version sync, and CodeQL analysis on every PR to `main`.  
 **Citations**: `.github/workflows/ci.yml`, `scripts/quality_audit_agent.py`, `scripts/security_audit_agent.py`.
 
-### Q61. Why are GitHub `v2.1.0` tags, Releases, and npm publishes NOT created yet?
-`v2.1.0` remains unreleased until physical hardware NFC validation (Android real phone NFC, ACR122U USB reader, ESP32/PN532) and live Supabase schema/Edge Function deployment are completed cleanly.  
-**Citations**: `PROJECT-STATUS.md`, `RELEASE-NOTES.md`.
+### Q61. Why are GitHub `v2.2.0` tags, Releases, and npm publishes NOT created yet?
+`v2.2.0` remains unreleased (`v2.1.0` was superseded without a tag/release) until physical hardware NFC validation (Android real phone NFC, ACR122U USB reader, ESP32/PN532) and live Supabase + Cloudflare Pages/Turnstile integration verification are completed cleanly.  
+**Citations**: `docs/CANONICAL-STATUS.md`, `PROJECT-STATUS.md`, `RELEASE-NOTES.md`.
 
 ### Q62. Where does `.devcontainer/devcontainer.json` run and what Node version does it use?
 It provides a standardized VS Code Dev Container targeting Node.js 22 LTS + Android/tooling extensions consistent with `package.json` (`engines.node >= 20`) and CI.  

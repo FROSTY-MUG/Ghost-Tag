@@ -1,15 +1,17 @@
-# Ghost-Tag Automated Testing & Verification Guide (`v2.1.0`)
+# Ghost-Tag Automated Testing & Verification Guide (`v2.2.0`)
+
+> **Canonical Metrics**: See [`CANONICAL-STATUS.md`](CANONICAL-STATUS.md#2-measured-test-coverage-lint--audit-truth) for the authoritative test counts, suite counts, and measured coverage.
 
 ## 1. Automated Verification Commands
 
-| Check | Command | Current Verified Outcome |
+| Check | Command | Notes |
 | :--- | :--- | :--- |
-| **TypeScript Check** | `npm run typecheck` | Pass (`0` errors) |
-| **TypeScript Build** | `npx tsc -p tsconfig.build.json --noEmit` | Pass (`0` errors) |
-| **ESLint** | `npm run lint` | Pass (`0` errors) |
-| **Default Jest Suite** | `npm test -- --ci --maxWorkers=2` | Pass (**26/26 suites, 347/347 tests**) |
-| **Coverage Snapshot** | `npm test -- --ci --coverage --maxWorkers=2` | `56.06% Stmts \| 46.44% Branch \| 54.67% Funcs \| 57.16% Lines` |
-| **PN532 Serial Suite** | `npx jest desktop/test/pn532_serial.test.js` | Pass (**1/1 suite, 22/22 tests**; combined `369` tests) |
+| **Version Manifest Sync** | `node scripts/check_version_sync.cjs` | Verifies all 5 manifests and `docs/CANONICAL-STATUS.md` match |
+| **TypeScript Check** | `npm run typecheck` | Strict `tsc --noEmit` (`0` errors) |
+| **TypeScript Build** | `npx tsc -p tsconfig.build.json --noEmit` | Build-config check (`0` errors) |
+| **ESLint** | `npm run lint` | `0` errors |
+| **Default Jest Suite** | `npm test -- --ci --maxWorkers=2 --coverage` | Includes `desktop/test/pn532_serial.test.js` (`22` tests) & `desktop/test/bridge.test.js` |
+| **PN532 Serial Suite** | `npx jest desktop/test/pn532_serial.test.js` | Included in default Jest suite above (not additive) |
 | **Bridge Standalone** | `node desktop/test/bridge.test.js` | Pass (APDU, capacity, HTTP `/status`, WS `sessionToken` + `Origin`) |
 | **Unused-Code Scan** | `node tests/scan-unused.cjs` | Pass (`0` unused top-level declarations in `web/` & `desktop/`) |
 | **Web Production Build** | `npm --prefix web run build` | Pass (`vite 6.4.6` -> `web/dist/`) |

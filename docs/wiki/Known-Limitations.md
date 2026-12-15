@@ -1,6 +1,6 @@
 # Known Limitations
 
-This page documents verified technical, hardware, recovery, and cloud limitations in Ghost-Tag `v2.1.0` staging.
+This page documents verified technical, hardware, recovery, and cloud limitations in Ghost-Tag `v2.2.0` unreleased staging (see [CANONICAL-STATUS.md](../CANONICAL-STATUS.md)).
 
 ## Hardware & Platform Limitations
 - **NTAG213 Bulk Restriction**: NTAG213 (`144B` user memory) cannot store `v2` bulk chunks (`134B` overhead) and is strictly **v1-only**.

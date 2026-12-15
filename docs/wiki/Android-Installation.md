@@ -1,6 +1,6 @@
-# Android Installation (`v2.0.6` Release / `v2.1.0` Staging)
+# Android Installation (`v2.0.6` Release / `v2.2.0` Staging)
 
-> **Release Honesty Note**: The latest published GitHub Release is **`v2.0.6`** ([v2.0.6 Release](https://github.com/FROSTY-MUG/Ghost-Tag/releases/tag/v2.0.6)). **`v2.1.0`** (`Ghost-Tag-v2.1.0.apk`, `versionCode 7`) is an unreleased local staging APK pending real physical NFC handset validation and live Supabase deployment (`../../PROJECT-STATUS.md`).
+> **Release Honesty Note**: The latest published GitHub Release is **`v2.0.6`** ([v2.0.6 Release](https://github.com/FROSTY-MUG/Ghost-Tag/releases/tag/v2.0.6)). Current development on `main` is **`v2.2.0` (`versionCode 8`, UNRELEASED)**; a historical local staging build `Ghost-Tag-v2.1.0.apk` (`versionCode 7`) remains in `web/assets/`, while physical NFC handset validation and live Supabase deployment remain open release gates ([CANONICAL-STATUS.md](../CANONICAL-STATUS.md), [PROJECT-STATUS.md](../../PROJECT-STATUS.md)).
 
 ---
 
@@ -8,7 +8,7 @@
 - Android `8.0+` (`minSdk 26`, `targetSdk 36`).
 - Hardware NFC transceiver enabled in Android System Settings for physical tag operations.
 
-## 2. Local Staging Checksum Verification (`v2.1.0`)
+## 2. Historical Local Staging Checksum Verification (`v2.1.0` APK)
 If verifying the local staging build [`web/assets/Ghost-Tag-v2.1.0.apk`](../../web/assets/Ghost-Tag-v2.1.0.apk) (`41,367,086` bytes / `39.45 MB`):
 
 ```bash

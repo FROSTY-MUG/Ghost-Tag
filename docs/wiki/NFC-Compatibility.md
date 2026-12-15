@@ -1,4 +1,4 @@
-# NFC Hardware Compatibility (`v2.1.0`)
+# NFC Hardware Compatibility (`v2.2.0`)
 
 ## Supported NFC Forum Type 2 Tags (`ISO 14443-3A`)
 

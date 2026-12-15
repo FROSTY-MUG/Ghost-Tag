@@ -1,8 +1,8 @@
 # Ghost-Tag Canonical Technical Specification
 
-**Specification Version**: 2.1.0  
-**Status**: CANONICAL SOURCE OF TRUTH  
-**Last Updated**: 2026-11-23  
+**Specification Version**: 2.2.0 (Protocol v2.1.0+)  
+**Status**: CANONICAL TECHNICAL SPECIFICATION (see [`CANONICAL-STATUS.md`](CANONICAL-STATUS.md) for live release & test metrics)  
+**Last Updated**: 2026-12-15  
 
 ---
 
@@ -242,14 +242,13 @@ Encapsulated inside an NFC Forum Type 2 NDEF Message TLV (`0x03` [len] [payload]
 
 | Platform / Subsystem | Implementation Status | Hardware Testing Status | Security / Readiness Status |
 | :--- | :--- | :--- | :--- |
-| **Android APK** | Full React Native + C++17 NDK | Emulator launch clean (`Medium_Phone_API_37.0`); **physical NFC pending** | Active Primary Staging Client (`v2.1.0` unreleased) |
-| **Web Companion** | Vite MPA + WASM Argon2id + Web NFC | Chromium SPA showcase verified; **physical Android Chrome Web NFC pending** | Active Companion Client |
+| **Android APK** | Full React Native + C++17 NDK | Emulator launch clean (`Medium_Phone_API_37.0`); **physical NFC pending** | Active Primary Staging Client (`v2.2.0` unreleased) |
+| **Web Companion** | Vite MPA + WASM Argon2id + Web NFC | GitHub Pages live; **Cloudflare Pages live deploy & physical Android Chrome Web NFC pending** | Active Companion Client |
 | **Desktop Ghost Bridge** | Node.js Daemon + PC/SC + PN532 Serial | Unit/WS `sessionToken` + PN532 protocol tests pass; **physical ACR122U / ESP32-PN532 pending** | Hardened (`CodeQL` alerts `#75/#76/#78` fixed) |
-| **iOS Client** | Swift Cryptographic Foundation (`2.1.0`, build `7`) | PR `#25` deferred (`iOS Beta`); pending macOS build & iPhone CoreNFC test | Foundation Code / Deferred Beta |
+| **iOS Client** | Swift Cryptographic Foundation (`2.2.0`, build `8`) | PR `#25` open/deferred (`Issue #38`); read-only CoreNFC; pending macOS build & iPhone test | Foundation Code / Deferred Beta |
 
 ---
 
 ## 9. Test Suite Baselines
 
-- **Default Jest Suite (`npm test -- --ci --maxWorkers=2`)**: **26/26 suites, 347/347 tests passing** (`56.06% Stmts | 46.44% Branch | 54.67% Funcs | 57.16% Lines`).
-- **PN532 Serial Protocol Suite (`npx jest desktop/test/pn532_serial.test.js`)**: **1/1 suite, 22/22 tests passing** (combined **369 tests across 27 suites**).
+See [`CANONICAL-STATUS.md`](CANONICAL-STATUS.md#2-measured-test-coverage-lint--audit-truth) for the authoritative Jest suite count, test count, and measured coverage (which includes `desktop/test/pn532_serial.test.js` and `desktop/test/bridge.test.js` inside the default Jest run).

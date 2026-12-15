@@ -1,4 +1,4 @@
-# Ghost Bridge Desktop Companion (`v2.1.0`)
+# Ghost Bridge Desktop Companion (`v2.2.0`)
 
 **Ghost Bridge** connects physical USB NFC readers (ACS ACR122U via PC/SC, plus ESP32/PN532 serial protocol support) to browsers using a local loopback server on `127.0.0.1:41789`.
 
@@ -27,7 +27,7 @@ node desktop/bin/ghost-bridge.js
 ```json
 {
   "bridge": "Ghost Bridge",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "status": "ready",
   "readers": [],
   "hasAcr122u": false,

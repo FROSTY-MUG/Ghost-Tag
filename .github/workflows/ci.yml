@@ -34,6 +34,9 @@ jobs:
           npm audit --audit-level=moderate
           npm --prefix web audit --audit-level=moderate
 
+      - name: Verify Version Manifest Sync
+        run: node scripts/check_version_sync.cjs
+
       - name: Verify TypeScript Invariants
         run: npx tsc --noEmit
 

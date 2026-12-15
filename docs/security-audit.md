@@ -1,14 +1,14 @@
-# Ghost-Tag v2.1.0 Security Audit Report
+# Ghost-Tag v2.2.0 Security Audit Report
 
-**Date**: 2026-11-22  
-**Version**: 2.1.0  
-**Status**: Cross-Platform Cryptographically Aligned & Verified
+**Date**: 2026-12-15  
+**Version**: 2.2.0 (Unreleased Staging)  
+**Status**: Cross-Platform Cryptographically Aligned & Verified (see [`CANONICAL-STATUS.md`](./CANONICAL-STATUS.md))
 
 ---
 
 ## Executive Summary
 
-Ghost-Tag (`v2.1.0` staging; latest published GitHub Release `v2.0.6`) has undergone end-to-end security hardening, static analysis remediation, dependency vulnerability auditing, and pipeline defense enforcement across all project layers. CodeQL alerts (`#75`, `#76` `js/user-controlled-bypass` and follow-up `#78` `js/unvalidated-dynamic-method-call` on `desktop/src/server.js`) were resolved cleanly in PR `#34` using per-connection CSPRNG `sessionToken` (`timingSafeEqual`) and allowlisted `actionHandlers` `Map` guards with zero suppressions or alert dismissals.
+Ghost-Tag (`v2.2.0` unreleased staging; latest published GitHub Release `v2.0.6`) has undergone end-to-end security hardening, static analysis remediation, dependency vulnerability auditing, and pipeline defense enforcement across all project layers. CodeQL alerts (`#75`, `#76` `js/user-controlled-bypass` and follow-up `#78` `js/unvalidated-dynamic-method-call` on `desktop/src/server.js`) were resolved cleanly in PR `#34` using per-connection CSPRNG `sessionToken` (`timingSafeEqual`) and allowlisted `actionHandlers` `Map` guards with zero suppressions or alert dismissals.
 
 ---
 

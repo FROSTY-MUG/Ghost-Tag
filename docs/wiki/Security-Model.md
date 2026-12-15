@@ -1,4 +1,4 @@
-# Ghost-Tag Security Model (`v2.1.0`)
+# Ghost-Tag Security Model (`v2.2.0`)
 
 ## 1. Cryptographic Primitives & Key Derivation
 

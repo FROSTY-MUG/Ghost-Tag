@@ -1,4 +1,4 @@
-# Ghost-Tag Web App (`v2.1.0` Staging)
+# Ghost-Tag Web App (`v2.2.0` Staging)
 
 The Ghost-Tag Web Companion provides offline-first client-side encryption, vendored `hash-wasm` Argon2id WASM recovery derivation, Cloudflare Turnstile-gated Supabase recovery, and hardware NFC operations.
 

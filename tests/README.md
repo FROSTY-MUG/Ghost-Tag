@@ -5,12 +5,12 @@ Repository-level verification helpers and Jest workspace test documentation. Sta
 
 ## 2. Contents
 - [`scan-unused.cjs`](scan-unused.cjs): Static AST/token scanner targeting `web/` and `desktop/` sources to catch unused top-level declarations before PR review.
-- `npm test -- --ci --maxWorkers=2`: Runs **26 test suites / 347 tests** across cryptography, key wrapping, bulk envelopes, Cauchy Reed-Solomon erasure coding over $\mathrm{GF}(2^8)$, mocked NFC tag operations, vault sessions, RLS policies, Turnstile CAPTCHA boundaries, challenge/proof recovery, anti-enumeration, deletion purge worker, CORS policy validation, Desktop Ghost Bridge (`desktop/test/bridge.test.js`), and web Vite syntax/build verification (`src/__tests__/webSyntaxAndBuild.test.ts`).
-- `npx jest desktop/test/pn532_serial.test.js`: Runs **1 suite / 22 tests** verifying ESP32/PN532 serial protocol framing, read-back hash checks, and synthetic event rejection — bringing combined coverage to **369 tests across 27 suites**.
+- `npm test -- --ci --maxWorkers=2 --coverage`: Runs the full Jest workspace suite across cryptography, key wrapping, bulk envelopes, Cauchy Reed-Solomon erasure coding over $\mathrm{GF}(2^8)$, mocked NFC tag operations, vault sessions, RLS policies, Turnstile CAPTCHA boundaries, challenge/proof recovery, anti-enumeration, deletion purge worker, CORS policy validation, Desktop Ghost Bridge (`desktop/test/bridge.test.js`), ESP32/PN532 serial protocol (`desktop/test/pn532_serial.test.js`, `22` tests), web Vite syntax/build verification (`src/__tests__/webSyntaxAndBuild.test.ts`), and version manifest sync (`src/__tests__/versionConsistency.test.ts`).
+- `npx jest desktop/test/pn532_serial.test.js`: Runs the `22` PN532 serial protocol tests individually (already included in `npm test`, not additive).
 
-## 3. Latest Measured Coverage (`jest --ci --coverage --maxWorkers=2`)
-- **All files**: `56.06% Statements` | `46.44% Branches` | `54.67% Functions` | `57.16% Lines`
-- Core layers (`src/contracts/` `100%`, `src/crypto/`, `src/security/`, `src/operations/`, `src/vault/`, `supabase/functions/_shared/`) carry high unit coverage, while browser DOM controllers in `web/app.js` require interactive Chromium/Web NFC verification.
+## 3. Authoritative Test & Coverage Metrics
+See [`../docs/CANONICAL-STATUS.md`](../docs/CANONICAL-STATUS.md#2-measured-test-coverage-lint--audit-truth) for the exact current suite count, test count, and measured coverage percentages.
+- Core layers (`src/contracts/`, `src/crypto/`, `src/security/`, `src/operations/`, `src/vault/`, `supabase/functions/_shared/`) carry unit coverage, while browser DOM controllers in `web/app.js` require interactive Chromium/Web NFC verification.
 
 ## 4. Commands
 

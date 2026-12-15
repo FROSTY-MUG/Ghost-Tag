@@ -1,4 +1,4 @@
-# Technical Wire Format Specification (`v2.1.0`)
+# Technical Wire Format Specification (`v2.2.0`)
 
 Ghost-Tag enforces deterministic **Little-Endian** binary envelopes opening with 4-byte ASCII `"GTAG"` (`0x47, 0x54, 0x41, 0x47`), carried inside NDEF MIME records (`application/vnd.ghost.secure` for v1; `application/vnd.ghost.bulk` for v2).
 

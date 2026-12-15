@@ -2,11 +2,11 @@
   <img src="web/assets/logo.svg" alt="Ghost-Tag Brutalist Logo" width="72" height="72" />
 </p>
 
-# Ghost-Tag (`v2.1.0` Staging)
+# Ghost-Tag (`v2.2.0` Unreleased Staging)
 
 > **Zero-knowledge, local-first NFC encryption across physical NTAG213, NTAG215, and NTAG216 tags — backed by Argon2id, AES-256-GCM, Cauchy Reed-Solomon over $\mathrm{GF}(2^8)$, native C++17 memory defense, and authenticated local desktop PC/SC + PN532 hardware bridges.**
 
-> **Release Status Honesty Notice**: Latest published GitHub Release is **`v2.0.6`**. Version **`2.1.0`** is unreleased staging software whose source/CI hardening is verified, while physical NFC handset validation, physical ACR122U / ESP32-PN532 validation, live Supabase Edge Function deployment, npm publishing, and `v2.1.0` release tagging remain **pending**. See [`PROJECT-STATUS.md`](PROJECT-STATUS.md) and [`FAQ.md`](FAQ.md).
+> **Release Status Honesty Notice**: Latest published GitHub Release is **`v2.0.6`**. Version **`2.2.0`** is **UNRELEASED** staging software (`v2.1.0` was superseded without a tag or release); physical NFC handset validation, physical ACR122U / ESP32-PN532 validation, live Supabase Edge Function deployment, Cloudflare Pages live deployment, npm publishing, and `v2.2.0` release tagging remain **pending**. See [`docs/CANONICAL-STATUS.md`](docs/CANONICAL-STATUS.md), [`PROJECT-STATUS.md`](PROJECT-STATUS.md), and [`FAQ.md`](FAQ.md).
 
 ---
 
@@ -155,12 +155,12 @@ All envelopes begin with 4-byte ASCII magic `"GTAG"` (`0x47, 0x54, 0x41, 0x47`) 
 
 | Surface / Capability | State | Transport / Offline Model | Test & Hardware Evidence |
 | :--- | :--- | :--- | :--- |
-| **Core Crypto, Envelopes & Cauchy RS (`src/`)** | Implemented | 100% Offline | Verified via Jest (`347/347` tests across `26` suites; NFC mocked via `__mocks__/react-native-nfc-manager.ts`). |
+| **Core Crypto, Envelopes & Cauchy RS (`src/`)** | Implemented | 100% Offline | Verified via Jest (see [`docs/CANONICAL-STATUS.md`](docs/CANONICAL-STATUS.md#2-measured-test-coverage-lint--audit-truth); NFC mocked via `__mocks__/react-native-nfc-manager.ts`). |
 | **Android App (`android/`)** | Implemented | 100% Offline (opt-in Cloud Sync optional) | Gradle compiles cleanly (`:app:testDebugUnitTest NO-SOURCE`); emulator launch clean (`Medium_Phone_API_37.0`); **physical handset launch & NFC pending**. |
 | **Web Companion (`web/`)** | Implemented | 100% Offline locally; Chrome WebNFC requires HTTPS | Vite `6.4.6` build & `0`-vuln audit pass; live GitHub Pages (`technical.html`, `#loadingScreen`, skeletons, `390x844` mobile) verified in Chrome; **physical Android Chrome WebNFC pending**. |
 | **Desktop Ghost Bridge (`desktop/`)** | Implemented | Local loopback (`ws://127.0.0.1:41789`) | Standalone & `22` Jest PN532 serial tests pass with mock PC/SC & `MockSerialPort`; **physical ACR122U & ESP32/PN532 hardware pending**. |
 | **Opt-In Cloud Recovery (`supabase/`)** | Staged in Git (Undeployed) | Internet required when opted in | Migrations `20261115`–`20261126` & `8` Edge Functions pass mocked Jest policy/RLS tests; **live hosted Supabase deploy pending**. |
-| **iOS Target (`ios/`, PR `#25`)** | Deferred (`iOS Beta`) | Offline CoreNFC | `project.pbxproj` synced to `2.1.0` (build `7`); PR `#25` deferred pending macOS Xcode, entitlements, `.ipa` `os.walk` fix, and physical iPhone validation. |
+| **iOS Target (`ios/`, PR `#25`)** | Deferred (`iOS Beta`) | Offline CoreNFC (read-only) | `project.pbxproj` synced to `2.2.0` (build `8`); PR `#25` open/deferred pending macOS Xcode, entitlements, `.ipa` `os.walk` fix, and physical iPhone validation (`Issue #38`). |
 | **Toolchain Upgrades (`#21` Vite 8, `#9` TS 7)** | Deferred (`v2.2+`) | Build-time only | Intentionally deferred until `@typescript-eslint` and Vite ESM plugin/config migration align cleanly. |
 
 ---
@@ -204,9 +204,7 @@ All envelopes begin with 4-byte ASCII magic `"GTAG"` (`0x47, 0x54, 0x41, 0x47`) 
 
 - **TypeScript Strict Mode**: `npm run typecheck` and `npx tsc -p tsconfig.build.json --noEmit` — **0 errors**.
 - **Lint & Unused Scan**: `npm run lint` (`0` errors) and `node tests/scan-unused.cjs` — **passed**.
-- **Default Jest Suite (`npm test -- --ci --maxWorkers=2`)**: **26 test suites / 347 tests passing**.
-  - **Measured Coverage (`--coverage`)**: `56.06% Statements` | `46.44% Branches` | `54.67% Functions` | `57.16% Lines`.
-- **PN532 Serial Suite (`npx jest desktop/test/pn532_serial.test.js`)**: **1 suite / 22 tests passing** (combined **369 tests across 27 suites**).
+- **Default Jest Suite (`npm test -- --ci --maxWorkers=2 --coverage`)**: Includes `desktop/test/pn532_serial.test.js` (`22` tests), `desktop/test/bridge.test.js`, and `src/__tests__/webSyntaxAndBuild.test.ts` (`8` tests) — see [`docs/CANONICAL-STATUS.md`](docs/CANONICAL-STATUS.md#2-measured-test-coverage-lint--audit-truth) for exact measured suite/test counts and coverage.
 - **Web Build & Security Audits**: `npm --prefix web run build`, `npm audit --audit-level=moderate`, `npm audit --omit=dev`, and `npm --prefix web audit --audit-level=moderate` report **0 vulnerabilities**.
 - **Audit Agents**: `python scripts/security_audit_agent.py` & `python scripts/quality_audit_agent.py` pass cleanly.
 
@@ -223,7 +221,8 @@ All envelopes begin with 4-byte ASCII magic `"GTAG"` (`0x47, 0x54, 0x41, 0x47`) 
 - **Report a Security Vulnerability**: Do **not** open a public issue or paste secrets; follow private coordinated disclosure via [GitHub Security Advisories](https://github.com/FROSTY-MUG/Ghost-Tag/security/advisories/new) (`72-hour` acknowledgement SLA — see [`SECURITY.md`](SECURITY.md)).
 - [`FAQ.md`](FAQ.md) — 70 evidence-cited Q&As
 - [`PROJECT-STATUS.md`](PROJECT-STATUS.md) — Component verification & release blocker matrix
-- [`CHANGELOG.md`](CHANGELOG.md) & [`RELEASE-NOTES.md`](RELEASE-NOTES.md) — Version history & `v2.1.0` staging summary
+- [`docs/CANONICAL-STATUS.md`](docs/CANONICAL-STATUS.md) — Single authoritative source of truth for version, tests, coverage, and deployment status
+- [`CHANGELOG.md`](CHANGELOG.md) & [`RELEASE-NOTES.md`](RELEASE-NOTES.md) — Version history & `v2.2.0` unreleased staging summary
 - [`SECURITY.md`](SECURITY.md) & [`SUPPORT.md`](SUPPORT.md) — Threat disclosure policy & support channels
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) & [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — PR workflow & branch protection rules
 - [`AGENT.md`](AGENT.md) & [`agents/`](agents/README.md) — Autonomous agent roles and verification contracts

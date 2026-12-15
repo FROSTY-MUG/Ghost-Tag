@@ -4,9 +4,23 @@ All notable changes to **Ghost-Tag** are documented in this file. The project ad
 
 ---
 
-## [2.1.0] - Unreleased (Staging & Hardening Pass)
+## [2.2.0] - Unreleased
 
-> **Release Honesty Notice**: Version `2.1.0` is currently unreleased staging software on `main`. The latest published GitHub Release remains **`v2.0.6`**. Live Supabase deployment and physical NFC hardware validation remain open release gates (see [`PROJECT-STATUS.md`](PROJECT-STATUS.md)).
+> **Canonical Status**: See [`docs/CANONICAL-STATUS.md`](docs/CANONICAL-STATUS.md). Version `2.2.0` is **UNRELEASED** staging; the latest published Git tag and GitHub Release remain **`v2.0.6`**.
+
+### Security & Toolchain
+- Upgraded Jest (`29.x` → `30.x`) and ESLint (`8.x` → `9.x`) ecosystems, resolving all 29 npm audit advisories (`0` vulnerabilities across `npm audit --audit-level=moderate`, `npm audit --omit=dev`, and `npm --prefix web audit --audit-level=moderate`).
+
+### Changed
+- Refactored `web/` Vite build so `web/dist/` is self-contained (`index.html`, `app/*.html`, `technical.html`, `app.js`, `supabase.js`, `wordlist.js`, `vendor/argon2.umd.min.js`, `_headers`, `_redirects`) and integrated Cloudflare Turnstile (`VITE_TURNSTILE_SITE_KEY`).
+- Synchronized all 5 version manifests (`package.json`, `app.json`, `android/app/build.gradle` `versionCode 8`, `ios/GhostTag.xcodeproj/project.pbxproj` `CURRENT_PROJECT_VERSION = 8`, `web/package.json`) to `2.2.0`.
+- Added [`docs/CANONICAL-STATUS.md`](docs/CANONICAL-STATUS.md), [`docs/adr/0005-backend-hosting-and-pause-elimination.md`](docs/adr/0005-backend-hosting-and-pause-elimination.md), `scripts/check_version_sync.cjs` (enforced in CI), and `src/__tests__/versionConsistency.test.ts`.
+
+---
+
+## [2.1.0] - Superseded Unreleased Staging (Never Tagged or Released)
+
+> **Release Honesty Notice**: Version `2.1.0` was never tagged or released and is superseded by `2.2.0` preparation on `main`. The latest published GitHub Release remains **`v2.0.6`** (see [`docs/CANONICAL-STATUS.md`](docs/CANONICAL-STATUS.md)).
 
 ### Security
 - **Server-Generated Recovery Salt & Two-Stage Challenge-Proof Recovery (`supabase/migrations/20261126_v210_account_security_schema.sql`)**:
@@ -30,9 +44,8 @@ All notable changes to **Ghost-Tag** are documented in this file. The project ad
 - **iOS Xcode & Dependency Sync**: Updated `ios/GhostTag.xcodeproj/project.pbxproj` to `MARKETING_VERSION = 2.1.0` / `CURRENT_PROJECT_VERSION = 7`; merged PR `#2` (`prettier` `2.8.8 -> 3.10.1`).
 - **Documentation & Governance**: Moved `docs/FAQ.md` to root [`FAQ.md`](FAQ.md) with 70 cited Q&As, removed committed `file:///` local links, documented all 11 repository folders, and published explicit deferral plans for PRs `#25`, `#21`, and `#9`.
 
-### Verified Test Suite (`main` after PR `#34`)
-- `npm test -- --ci --maxWorkers=2`: `26/26 suites`, `347/347 tests` passing (`56.06% Stmts | 46.44% Branch | 54.67% Funcs | 57.16% Lines`).
-- `npx jest desktop/test/pn532_serial.test.js`: `1/1 suite`, `22/22 tests` passing (combined `369 tests`).
+### Historical Baseline Test Note (`main` prior to `v2.2.0` preparation)
+- `npm test -- --ci --maxWorkers=2`: `26/26 suites`, `347/347 tests` passing (`56.06% Stmts | 46.44% Branch | 54.67% Funcs | 57.16% Lines`), which already included `desktop/test/pn532_serial.test.js` (`22/22` tests). See [`docs/CANONICAL-STATUS.md`](docs/CANONICAL-STATUS.md) for current `v2.2.0` measured test counts and coverage.
 
 ---
 

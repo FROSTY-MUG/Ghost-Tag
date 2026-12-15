@@ -1,4 +1,4 @@
-# Ghost-Tag NFC Storage & Wire Formats (`v2.1.0`)
+# Ghost-Tag NFC Storage & Wire Formats (`v2.2.0`)
 
 Ghost-Tag stores encrypted payloads inside standard **NFC Forum Type 2 NDEF MIME Media Records**:
 - **v1 Single-Tag MIME**: `application/vnd.ghost.secure`

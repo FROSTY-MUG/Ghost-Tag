@@ -1,4 +1,4 @@
-# Creating an Account (`v2.1.0`)
+# Creating an Account (`v2.2.0`)
 
 Ghost-Tag operates **100% offline by default**. Account setup establishes your local key hierarchy and Master Passphrase:
 

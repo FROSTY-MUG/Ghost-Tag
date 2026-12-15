@@ -1,6 +1,6 @@
 # Physical Hardware Validation
 
-> **Current Status**: **Pending** ([Issue #36](https://github.com/FROSTY-MUG/Ghost-Tag/issues/36)). No physical NFC hardware test results are claimed for `v2.1.0`.
+> **Current Status**: **Pending** ([Issue #36](https://github.com/FROSTY-MUG/Ghost-Tag/issues/36)). No physical NFC hardware test results are claimed for `v2.2.0` (or `v2.1.0`).
 
 ## Verified vs. Pending Matrix
 

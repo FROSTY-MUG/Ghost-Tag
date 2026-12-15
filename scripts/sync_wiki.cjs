@@ -92,8 +92,11 @@ function main() {
     console.error('Usage: node scripts/sync_wiki.cjs --target <wiki-dir> [--dry-run] [--push]');
     process.exit(1);
   }
-  if (!fs.existsSync(opts.target)) {
-    console.error(`[sync_wiki] Target directory does not exist: ${opts.target}`);
+  let targetEntries;
+  try {
+    targetEntries = fs.readdirSync(opts.target);
+  } catch (err) {
+    console.error(`[sync_wiki] Cannot read target directory ${opts.target}: ${err.message}`);
     process.exit(1);
   }
 
@@ -103,7 +106,7 @@ function main() {
   let created = 0;
   let preserved = 0;
 
-  for (const existing of fs.readdirSync(opts.target)) {
+  for (const existing of targetEntries) {
     if (PRESERVED_LIVE_ONLY.has(existing)) {
       preserved += 1;
     }
@@ -114,8 +117,14 @@ function main() {
     const transformed = transformWikiMarkdown(srcContent);
     const destPath = path.join(opts.target, file);
 
-    if (fs.existsSync(destPath)) {
-      const current = fs.readFileSync(destPath, 'utf8').replace(/\r\n/g, '\n');
+    let current = null;
+    try {
+      current = fs.readFileSync(destPath, 'utf8').replace(/\r\n/g, '\n');
+    } catch (err) {
+      if (!err || err.code !== 'ENOENT') throw err;
+    }
+
+    if (current !== null) {
       if (current === transformed) {
         unchanged += 1;
       } else {
